@@ -11,3 +11,36 @@
 #app:fullscreen .stage{height:auto;min-height:0}.overlay[hidden]{display:none!important}
 
 .focusMode #app{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;z-index:99;display:flex;flex-direction:column;padding:5px;background:#101e25}.focusMode .stage{flex:1;height:auto;min-height:0}.focusMode .footer{display:none}.focusMode .commands{flex-shrink:0}
+
+/* 0.3: embedded game height is budgeted by the actual parent viewport. */
+body.fl-embed:not(.focusMode) #app:not(:fullscreen) .stage{height:var(--fl-stage-h,430px);min-height:0;max-height:none}
+body.fl-embed #app{border-radius:0}
+body.fl-embed.fl-compact #app:not(:fullscreen){padding:4px}
+body.fl-embed.fl-compact .top{height:33px;padding-bottom:3px}
+body.fl-embed.fl-compact .tools button{min-height:30px;height:30px;min-width:30px}
+body.fl-embed.fl-compact .commands{padding-top:4px;gap:4px}
+body.fl-embed.fl-compact .commands button{min-height:32px;padding:3px;font-size:11px}
+body.fl-embed.fl-compact .footer{display:none}
+body.fl-embed.fl-compact .sheet{padding:8px 12px}
+body.fl-embed.fl-compact .sheet h1{font-size:22px}
+body.fl-embed.fl-compact .sheet p,.fl-compact .hint{font-size:10px;line-height:1.35;margin:4px 0}
+body.fl-embed.fl-compact .pick{margin:3px 0;gap:4px}
+body.fl-embed.fl-compact .pick select{min-height:28px;padding:3px;font-size:11px}
+body.fl-embed.fl-compact .sheet button{min-height:33px}
+#mapDialog button+button{margin-top:7px}
+@media(min-width:540px){
+ body.fl-embed.fl-compact .commands{flex-direction:row}
+ body.fl-embed.fl-compact .sheet{display:grid;grid-template-columns:1fr 1fr;max-width:570px;column-gap:12px;align-items:center}
+ body.fl-embed.fl-compact .tag,body.fl-embed.fl-compact .sheet h1,body.fl-embed.fl-compact .sheet p,body.fl-embed.fl-compact #hint{grid-column:1}
+ body.fl-embed.fl-compact .pick{grid-column:2;grid-row:1/5}
+ body.fl-embed.fl-compact #start,body.fl-embed.fl-compact #again{grid-column:2}
+ body.fl-embed.fl-compact .pick[hidden]~#start{grid-row:2}
+ body.fl-embed.fl-compact .pick[hidden]~#again{grid-row:3}
+ body.fl-embed.fl-compact .touchright{bottom:47px;grid-template-columns:repeat(3,1fr)}
+ body.fl-embed.fl-compact .touchright .fire{grid-column:auto;width:57px;height:57px}
+ body.fl-embed.fl-compact .stick{width:78px;height:78px;bottom:48px}
+ body.fl-embed.fl-compact .stick span{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){.capture i,.health i{transition:none}}
+@media(min-width:761px){body.fl-embed:not(.fl-compact) .top{height:45px}body.fl-embed:not(.fl-compact) .commands{flex-direction:row}body.fl-embed:not(.fl-compact) #app:not(:fullscreen) .footer{display:flex}}
+@media(max-width:539px){body.fl-embed.fl-compact .sheet{display:block}body.fl-embed.fl-compact .commands{flex-direction:column}}
