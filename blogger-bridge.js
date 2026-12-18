@@ -26,7 +26,7 @@
  function hashLoad(){if(location.hash==='#frontline-play'){load();requestAnimationFrame(()=>scrollToSection(section,false))}}hashLoad();window.addEventListener('hashchange',hashLoad);
  window.addEventListener('resize',queueMeasure);window.visualViewport?.addEventListener('resize',queueMeasure);document.addEventListener('visibilitychange',visibility);
  if('ResizeObserver'in window)new ResizeObserver(queueMeasure).observe(section);
- if('IntersectionObserver'in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;visibility()},{threshold:0}).observe(section);
+ if('IntersectionObserver'in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting&&(entries[0].intersectionRatio===undefined||entries[0].intersectionRatio>=.12);visibility()},{threshold:[0,.12]}).observe(section);
  // Exactly one request per manual slot. Never refresh during play.
  const slots=[...root.querySelectorAll('ins.adsbygoogle')];
  function requestAd(ins){if(ins.dataset.flPushed||ins.dataset.adsbygoogleStatus)return;ins.dataset.flPushed='1';try{if(!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')){const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9524179834302691';document.head.appendChild(s)}(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(err){console.warn('Ad slot not available',err)}}

@@ -1,8 +1,8 @@
 'use strict';
 // Only this repository's own game files are cached; no Blogger content or ads.
-const VERSION='0.5.0',PREFIX='bv-frontline-3d-',CACHE=PREFIX+VERSION,
+const VERSION='0.6.0',PREFIX='bv-frontline-3d-',CACHE=PREFIX+VERSION,
  BASE=new URL(self.registration.scope);
-const PATHS=['index.html','install.html','launch.html','manifest.webmanifest','style.css','engine.js','renderer.js','records.js','app.js','embed.js','pwa.css','pwa-config.js','pwa-register.js','pwa-game-links.js','install.js','launch.js','blogger-style.css','blogger-bridge.js','thumbnail.png','thumbnail.webp','arenas/ridge.webp','arenas/dune.webp','arenas/metro.webp','arenas/frost.webp','arenas/night.webp','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
+const PATHS=['index.html','install.html','launch.html','manifest.webmanifest','style.css','engine.js','renderer.js','records.js','audio.js','activity.js','app.js','embed.js','pwa.css','pwa-config.js','pwa-register.js','pwa-game-links.js','install.js','launch.js','blogger-style.css','blogger-bridge.js','thumbnail.png','thumbnail.webp','arenas/ridge.webp','arenas/dune.webp','arenas/metro.webp','arenas/frost.webp','arenas/night.webp','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
 const assets=new Map(PATHS.map(p=>{
  const url=new URL(p,BASE);const canonical=new URL(url);if(/\.(js|css|html)$/.test(p))canonical.searchParams.set('v',VERSION);
  return [url.pathname,canonical.href]

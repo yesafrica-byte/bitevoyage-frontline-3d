@@ -1,7 +1,7 @@
 (()=>{'use strict';
  if(parent===window||new URLSearchParams(location.search).get('embed')!=='1')return;
  const origins=new Set(['https://www.bitevoyage.com','https://bitevoyage.com',location.origin]);
- let host=null,available=550,width=0,lastH=0,queued=false;
+ let host=null,available=550,width=0,lastH=0,lastLimited=null,queued=false;
  const app=document.getElementById('app'),stage=document.getElementById('stage');
  if(!app||!stage)return;
  document.body.classList.add('fl-embed');
@@ -13,7 +13,7 @@
    const min=width>=540?195:265,target=Math.round(Math.max(min,Math.min(680,available-chrome-5)));
    document.body.style.setProperty('--fl-stage-h',target+'px');
    const h=Math.ceil(app.getBoundingClientRect().height+1);
-   if(Math.abs(h-lastH)>1){lastH=h;send('bv-frontline-height',{height:h,limited:h>available+3})}
+   const limited=h>available+3;if(Math.abs(h-lastH)>1||lastLimited!==limited){lastH=h;lastLimited=limited;send('bv-frontline-height',{height:h,limited})}
  }
  function schedule(){if(!queued){queued=true;requestAnimationFrame(measure)}}
  window.addEventListener('message',e=>{
