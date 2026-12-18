@@ -47,3 +47,24 @@ body.fl-embed.fl-compact .sheet button{min-height:33px}
 
 /* Installation shortcuts only in independent app, not the embedded game viewport. */
 body.fl-embed .pwa-only{display:none!important}
+
+/* STEP 05: compact extra mode selector, result panel, record/assist controls. */
+.pick .challengePick{grid-column:1/-1}
+.resultLine{grid-column:1/-1;width:100%;margin:4px 0 7px;padding:7px 8px;border:1px solid #80978d70;background:#10292bee;color:#f5dfaa;border-radius:8px;font-size:12px;line-height:1.4;text-align:center;font-weight:700}
+#recordsDialog{width:min(490px,94vw);max-height:90dvh;overflow:auto}
+#recordsDialog h2{margin:0 0 5px;font-size:22px;color:#f3d694}
+#recordTitle{margin:0 0 12px;color:#b7d5ca}
+.recordGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.recordGrid>div{padding:7px;background:#13292d;border:1px solid #52726b;border-radius:8px;min-width:0}
+.recordGrid small{font-size:10px;display:block;color:#b1c6ba;line-height:1.2}
+.recordGrid b{display:block;font-size:20px;color:#f3d694;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.recordNote{color:#b6ccc3;font-size:12px;line-height:1.45}
+#recordsDialog button+button{margin-top:6px}
+#assistToggle[aria-pressed=true]{border-color:#82d0ab;color:#b2f1ce}
+#feed{max-width:94%;white-space:normal;text-align:center;font-size:clamp(11px,2.6vw,15px)}
+.mission small{min-height:1.2em;line-height:1.25}
+@media(max-width:760px){.sheet .challengePick select{min-height:30px}.sheet .resultLine{font-size:11px}.top .logo{min-width:0}.tools{flex-shrink:0}.recordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:375px){.top{gap:4px}.logo{gap:4px}.logo b{font-size:11px}.logo small{font-size:6px;letter-spacing:0}.mark{font-size:17px}.tools button{min-width:27px;width:27px;font-size:14px}.tools{gap:3px}}
+@media(max-width:320px){.logo small{display:none}.logo b{font-size:10px}.tools button{min-width:25px;width:25px}}
+@media(orientation:landscape) and (max-height:550px){.sheet .challengePick select{min-height:26px}.sheet .resultLine{grid-column:1/-1}}
+body.fl-embed.fl-compact .sheet .challengePick select{min-height:26px}
