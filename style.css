@@ -44,3 +44,6 @@ body.fl-embed.fl-compact .sheet button{min-height:33px}
 @media(prefers-reduced-motion:reduce){.capture i,.health i{transition:none}}
 @media(min-width:761px){body.fl-embed:not(.fl-compact) .top{height:45px}body.fl-embed:not(.fl-compact) .commands{flex-direction:row}body.fl-embed:not(.fl-compact) #app:not(:fullscreen) .footer{display:flex}}
 @media(max-width:539px){body.fl-embed.fl-compact .sheet{display:block}body.fl-embed.fl-compact .commands{flex-direction:column}}
+
+/* Installation shortcuts only in independent app, not the embedded game viewport. */
+body.fl-embed .pwa-only{display:none!important}

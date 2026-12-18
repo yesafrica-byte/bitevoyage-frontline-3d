@@ -50,3 +50,11 @@
 #bv-frontline-blog .fl-section[id]{scroll-margin-top:90px}
 @media(max-width:680px){#bv-frontline-blog .fl-section,#bv-frontline-blog .fl-hero{padding:13px}#bv-frontline-blog .fl-map-grid,#bv-frontline-blog .fl-hub{grid-template-columns:repeat(2,minmax(0,1fr))}#bv-frontline-blog .fl-guide-grid{grid-template-columns:1fr}#bv-frontline-blog .fl-cta{min-height:44px;padding:8px 13px;font-size:13px}#bv-frontline-blog .fl-frame-top{font-size:11px}#bv-frontline-blog .fl-frame-top a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#bv-frontline-blog .fl-pulse{animation:none}}
+
+/* STEP 04 home screen installation */
+#bv-frontline-blog .fl-install{background:linear-gradient(135deg,#edf8f3,#f8fbf9);border-color:#b4d4c9}
+#bv-frontline-blog .fl-install-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+#bv-frontline-blog .fl-install-head img{width:76px;height:76px;flex:0 0 76px;border-radius:18px;box-shadow:0 3px 8px #173b3a33}
+#bv-frontline-blog .fl-install-head h3{margin:0 0 4px}
+#bv-frontline-blog .fl-install-head p{margin:0;color:#517167}
+#bv-frontline-blog .fl-install-note{font-size:12px;color:#53746a;margin-top:10px}

@@ -1,0 +1,17 @@
+{
+ "id":"./",
+ "name":"BiteVoyage FRONTLINE ASSAULT 3D",
+ "short_name":"Frontline 3D",
+ "lang":"ko",
+ "description":"5개 전장과 3개 난이도, 무료 3D 슈팅 게임",
+ "start_url":"./launch.html",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#101e25",
+ "theme_color":"#142e31",
+ "icons":[
+  {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+  {"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}
